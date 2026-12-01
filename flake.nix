@@ -2,15 +2,95 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
     flake-utils.url = "github:numtide/flake-utils";
+    nixit = {
+      url = "github:serephus/nixit";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-utils.follows = "flake-utils";
+    };
   };
 
   outputs =
     {
       nixpkgs,
       flake-utils,
+      nixit,
       ...
     }:
-    flake-utils.lib.eachDefaultSystem (
+    {
+      githubRepositories.hdqwalls = nixit.lib.githubRepository {
+        owner = "serephus";
+        name = "hdqwalls";
+
+        description = "A simple hdqwalls wallpaper crawler.";
+        homepage = "https://github.com/serephus/hdqwalls";
+        topics = [
+          "python"
+          "scrapy"
+          "wallpaper"
+        ];
+        visibility = "public";
+
+        features = {
+          wiki.enable = false;
+          issues.enable = true;
+          projects.enable = false;
+          discussions.enable = false;
+        };
+
+        is_template = false;
+        is_archived = false;
+
+        pull = {
+          merge.enable = true;
+          squash.enable = false;
+          rebase.enable = false;
+          auto_merge = true;
+          delete_branch_on_merge = true;
+          update_branch = true;
+        };
+
+        actions = {
+          enable = true;
+          policy = "all";
+          default_token_permissions = "read";
+          allow_pr_approval = false;
+        };
+
+        rulesets = {
+          default = {
+            enforcement = "active";
+            conditions.ref_name.include = [ "~DEFAULT_BRANCH" ];
+            rules = [
+              { type = "deletion"; }
+              { type = "non_fast_forward"; }
+            ];
+          };
+          pr = {
+            enforcement = "active";
+            bypass_actors = [
+              {
+                actor_id = 10562;
+                actor_type = "integration";
+                bypass_mode = "exempt";
+              }
+            ];
+            conditions.ref_name.include = [ "~DEFAULT_BRANCH" ];
+            rules = [
+              {
+                type = "required_status_checks";
+                parameters = {
+                  strict_required_status_checks_policy = true;
+                  required_status_checks = [
+                    { "context" = "Mergify Merge Protections"; integration_id = 10562; }
+                  ];
+                };
+              }
+            ];
+          };
+        };
+      };
+    }
+    // flake-utils.lib.eachDefaultSystem (
       system:
       let
         pkgs = import nixpkgs { inherit system; };
