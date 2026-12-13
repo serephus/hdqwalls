@@ -220,11 +220,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796172834,
-        "narHash": "sha256-0U7LCqz3UZPuT8/Po5gKl0y18DpvzouptQSc7Xf1Ua0=",
+        "lastModified": 1796888412,
+        "narHash": "sha256-aSBn+kfJ3xD+YGIELcV4bB9qHOrrQk513XW4AGPSBUM=",
         "owner": "serephus",
         "repo": "nixit",
-        "rev": "d5644b109dde783c819fd225285e8d12761dc1e6",
+        "rev": "290b46aaed757a7f38c3b5b35626483b49d99ab3",
         "type": "github"
       },
       "original": {
